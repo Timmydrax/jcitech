@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0f1b2d;
+  --color-ink-soft: #1a2a42;
+  --color-body: #3f4e63;
+  --color-muted: #66758a;
+  --color-line: #dde3ec;
+  --color-surface: #f3f5f9;
+  --color-signal: #1f5eff;
+  --color-signal-deep: #1647c9;
+  --color-mint: #19c2a0;
+
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { @apply bg-white font-sans text-body antialiased; }
+  h1, h2, h3 { @apply font-display text-ink; letter-spacing: -0.02em; text-wrap: balance; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-signal; }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
